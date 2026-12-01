@@ -628,8 +628,8 @@ function buildContainerConfig({ serverId, name, version, memory, gamePort, udpSt
     // create/recreate path in this file picks it up)
     Healthcheck: buildHealthcheckConfig(readSavedHealthcheck(serverId)),
     HostConfig: {
+      NetworkMode: 'host',
       Binds: [`${hostServerPath}:/data`],
-      PortBindings,
       RestartPolicy: { Name: 'unless-stopped' },
       Memory: memory
     }
